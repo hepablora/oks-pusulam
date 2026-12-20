@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>OKS PUSULAM</title>
+<meta name="description" content="Exeltis Kadın Sağlığı-1 saha taktik rehberi">
+<meta name="theme-color" content="#E0F2F1">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="OKS PUSULAM">
+<meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+
+<style>
+:root{
+  --teal:#E0F2F1; --teal-d:#00695C; --teal-m:#00897B;
+  --lav:#F3E5F5; --lav-d:#6A1B9A;
+  --ink:#1D2B2A; --ink-2:#44585A; --ink-3:#7B8E90;
+  --card:rgba(255,255,255,.78); --line:rgba(0,105,92,.14);
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Noto Serif",Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --nav-h:64px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--teal)}
+body{font-family:var(--sans);color:var(--ink);-webkit-tap-highlight-color:transparent;overflow:hidden;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.app{position:relative;height:100%;max-width:460px;margin:0 auto;overflow:hidden;
+  background:linear-gradient(160deg,#E0F2F1 0%,#EEE9F6 52%,#F3E5F5 100%);
+  box-shadow:0 0 60px rgba(0,60,50,.14)}
+.blob{position:absolute;border-radius:50%;filter:blur(46px);pointer-events:none}
+.b1{width:300px;height:300px;top:-90px;left:-110px;background:rgba(128,203,196,.42)}
+.b2{width:260px;height:260px;bottom:40px;right:-100px;background:rgba(206,147,216,.36)}
+
+/* ---------- Splash ---------- */
+#splash{position:absolute;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:32px 28px;text-align:center;
+  background:linear-gradient(150deg,#E0F2F1 0%,#ECE7F5 55%,#F3E5F5 100%);
+  transition:opacity .6s ease,visibility .6s}
+#splash.out{opacity:0;visibility:hidden}
+.logo-wrap{position:relative;width:104px;height:104px;margin-bottom:22px;animation:rise .8s .1s both cubic-bezier(.2,.9,.3,1.1)}
+.logo-wrap img{width:100%;height:100%;border-radius:28px;display:block;box-shadow:0 14px 38px rgba(0,105,92,.32)}
+.logo-wrap::after{content:"";position:absolute;inset:-8px;border-radius:34px;border:2px solid rgba(0,137,123,.28);animation:ring 2.6s ease-out infinite}
+.s-title{font-family:var(--serif);font-weight:700;font-size:33px;letter-spacing:.07em;
+  background:linear-gradient(135deg,var(--teal-d),var(--lav-d));-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:rise .8s .3s both cubic-bezier(.2,.9,.3,1.1)}
+.s-sub{margin-top:6px;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--teal-d);animation:rise .8s .45s both}
+.s-quote{margin-top:30px;max-width:290px;padding:18px 22px;border-radius:18px;background:rgba(255,255,255,.66);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.9);
+  font-family:var(--serif);font-style:italic;font-size:17px;line-height:1.6;color:var(--ink-2);animation:rise .8s .7s both cubic-bezier(.2,.9,.3,1.1)}
+.s-skip{position:absolute;bottom:calc(26px + env(safe-area-inset-bottom));font-size:11px;letter-spacing:.08em;color:var(--ink-3);animation:fade 1s 1.4s both}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes ring{0%{transform:scale(1);opacity:.55}100%{transform:scale(1.3);opacity:0}}
+
+/* ---------- Ortak ---------- */
+#view{position:absolute;inset:0 0 var(--nav-h) 0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+#view::-webkit-scrollbar{display:none}
+.screen{min-height:100%;animation:enter .38s cubic-bezier(.2,.9,.3,1) both}
+.screen.slide{animation-name:enterR}
+@keyframes enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes enterR{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+
+nav{position:absolute;left:0;right:0;bottom:0;height:calc(var(--nav-h) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);
+  display:flex;background:rgba(255,255,255,.82);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border-top:1px solid var(--line);z-index:20}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10.5px;
+  font-weight:600;letter-spacing:.03em;color:var(--ink-3);transition:color .2s}
+nav button svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav button[aria-current="page"]{color:var(--teal-d)}
+nav button[aria-current="page"] svg{stroke-width:2.2}
+
+.top{display:flex;align-items:center;gap:12px;padding:calc(14px + env(safe-area-inset-top)) 16px 14px;color:#fff}
+.back{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.24);display:grid;place-items:center}
+.back svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.top h2{font-family:var(--serif);font-size:23px;letter-spacing:.04em;line-height:1.1}
+.top p{font-size:11px;opacity:.9;margin-top:3px;line-height:1.35}
+.top .chip{margin-left:auto;align-self:flex-start;font-size:10px;font-weight:700;letter-spacing:.08em;padding:5px 10px;border-radius:999px;
+  background:rgba(255,255,255,.26);white-space:nowrap}
+.pad{padding:14px 14px 28px}
+.sec-title{font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);margin:18px 4px 8px}
+.card{background:var(--card);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.9);
+  border-radius:16px;box-shadow:0 4px 18px rgba(0,80,70,.07)}
+
+/* ---------- Ana ekran / Lotus ---------- */
+.home{display:flex;flex-direction:column;align-items:center;padding:calc(20px + env(safe-area-inset-top)) 0 12px;min-height:100%}
+.home h1{font-family:var(--serif);font-size:26px;letter-spacing:.08em;
+  background:linear-gradient(135deg,var(--teal-d),var(--lav-d));-webkit-background-clip:text;background-clip:text;color:transparent}
+.home .tag{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--teal-d);margin-top:4px}
+.lotus{--S:min(94vw,400px);--R:calc(var(--S)*.285);--pw:calc(var(--S)*.37);--ph:calc(var(--S)*.42);
+  position:relative;width:var(--S);height:var(--S);margin:auto 0}
+.lotus .guide{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.petal{position:absolute;left:50%;top:50%;width:var(--pw);height:var(--ph);margin:calc(var(--ph)/-2) 0 0 calc(var(--pw)/-2);
+  transform:rotate(var(--a)) translateY(calc(var(--R)*-1));
+  animation:bloom 1s cubic-bezier(.2,.9,.3,1.15) both;animation-delay:calc(.25s + var(--i)*.12s)}
+@keyframes bloom{
+  from{opacity:0;transform:rotate(calc(var(--a) - 55deg)) translateY(0) scale(.15)}
+  to{opacity:1;transform:rotate(var(--a)) translateY(calc(var(--R)*-1)) scale(1)}}
+.petal-body{position:relative;width:100%;height:100%;display:block;transition:transform .15s,filter .15s;
+  filter:drop-shadow(0 8px 14px rgba(0,60,50,.2))}
+.petal-body:active{transform:scale(.93);filter:drop-shadow(0 3px 6px rgba(0,60,50,.25)) brightness(.95)}
+.petal-body svg{position:absolute;inset:0;width:100%;height:100%}
+.petal-label{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+  transform:rotate(calc(var(--a)*-1));color:var(--on,#fff);text-align:center;padding:0 12%}
+.petal-label b{font-size:calc(var(--S)*.036);font-weight:800;letter-spacing:.05em;line-height:1.1}
+.petal-label i{font-style:normal;font-size:calc(var(--S)*.026);font-weight:700;letter-spacing:.08em;padding:2px 7px;border-radius:999px;
+  background:rgba(255,255,255,.28);color:inherit}
+.core{position:absolute;left:50%;top:50%;width:calc(var(--S)*.27);height:calc(var(--S)*.27);margin:calc(var(--S)*-.135) 0 0 calc(var(--S)*-.135);
+  border-radius:50%;background:linear-gradient(145deg,#26A69A,#00695C);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  box-shadow:0 10px 26px rgba(0,105,92,.42),inset 0 1px 2px rgba(255,255,255,.4);z-index:3;
+  animation:pop .7s .95s both cubic-bezier(.2,.9,.3,1.3)}
+.core:active{transform:scale(.94)}
+@keyframes pop{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:scale(1)}}
+.needle{display:block;width:calc(var(--S)*.115);height:calc(var(--S)*.115);animation:sway 5s ease-in-out infinite}
+.needle svg{width:100%;height:100%}
+@keyframes sway{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(22deg)}}
+.core span.t{font-size:calc(var(--S)*.027);font-weight:800;letter-spacing:.06em;line-height:1.15;text-align:center}
+.hint{font-size:11px;color:var(--ink-3);margin-top:6px;letter-spacing:.03em}
+.foot{font-size:9.5px;color:var(--ink-3);text-align:center;padding:10px 26px 4px;line-height:1.5;opacity:.85}
+
+/* ---------- Ürün ekranı ---------- */
+.focus{display:flex;align-items:center;gap:8px;margin:14px 14px 0;padding:10px 14px;border-radius:14px;font-size:12px;font-weight:600;line-height:1.35;
+  background:color-mix(in srgb,var(--c) 11%,white);color:var(--cd);border:1px solid color-mix(in srgb,var(--c) 22%,transparent)}
+.focus svg{flex:none;width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.flow-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:calc(100% - 28px);margin:12px 14px 0;padding:13px;border-radius:14px;
+  background:linear-gradient(135deg,var(--c),var(--cd));color:var(--on,#fff);font-weight:700;font-size:13.5px;letter-spacing:.02em;
+  box-shadow:0 8px 20px color-mix(in srgb,var(--c) 38%,transparent)}
+.flow-btn:active{transform:scale(.985)}
+.flow-btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cat{margin-bottom:9px;border-radius:16px;overflow:hidden;background:var(--card);border:1px solid rgba(255,255,255,.95);box-shadow:0 3px 14px rgba(0,80,70,.07)}
+.cat-head{width:100%;display:flex;align-items:center;gap:12px;padding:13px 14px;text-align:left}
+.step{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;
+  background:color-mix(in srgb,var(--c) 14%,white);color:var(--cd)}
+.cat-name{font-weight:700;font-size:14.5px;display:block}
+.cat-sub{font-size:11px;color:var(--ink-3);display:block;margin-top:1px}
+.chev{margin-left:auto;width:18px;height:18px;stroke:var(--ink-3);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
+.cat[data-open="1"]{border-color:color-mix(in srgb,var(--c) 40%,white)}
+.cat[data-open="1"] .step{background:var(--c);color:var(--on,#fff)}
+.cat[data-open="1"] .chev{transform:rotate(180deg)}
+.cat-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
+.cat[data-open="1"] .cat-body{grid-template-rows:1fr}
+.cat-in{overflow:hidden}
+.line{padding:2px 16px 14px;font-size:15px;line-height:1.7;color:var(--ink);font-family:var(--serif)}
+.line.swap{animation:fade .35s both}
+.acts{display:flex;gap:8px;padding:0 14px 14px}
+.acts button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:10px 0;border-radius:11px;font-size:12px;font-weight:700;
+  background:color-mix(in srgb,var(--c) 10%,white);color:var(--cd)}
+.acts button.primary{background:var(--c);color:var(--on,#fff)}
+.acts button.fav{flex:0 0 46px}
+.acts button svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.acts button.fav[aria-pressed="true"] svg{fill:currentColor}
+.acts button:active{transform:scale(.96)}
+.spec{padding:14px 16px;font-size:13px;line-height:1.75;color:var(--ink-2)}
+.spec b{color:var(--ink)}
+
+/* ---------- Ekonomik Kalkan ---------- */
+.shield-top{padding:calc(14px + env(safe-area-inset-top)) 16px 14px;color:#fff;background:linear-gradient(135deg,#26A69A,#00695C)}
+.shield-top h2{font-family:var(--serif);font-size:23px;letter-spacing:.04em}
+.shield-top p{font-size:11px;opacity:.9;margin-top:3px}
+.seg{display:flex;gap:6px;margin:12px 14px 0;padding:4px;border-radius:14px;background:rgba(255,255,255,.7);border:1px solid var(--line)}
+.seg button{flex:1;padding:9px 6px;border-radius:10px;font-size:12px;font-weight:700;color:var(--ink-3);transition:.2s}
+.seg button[aria-selected="true"]{background:linear-gradient(135deg,#26A69A,#00695C);color:#fff;box-shadow:0 4px 12px rgba(0,105,92,.3)}
+.row{display:flex;align-items:center;gap:10px;padding:12px 14px;margin-bottom:7px;border-radius:14px;background:var(--card);border:1px solid rgba(255,255,255,.95)}
+.row.ex{border-color:rgba(0,137,123,.3);background:rgba(255,255,255,.9)}
+.row .nm{font-weight:700;font-size:13.5px}
+.row .mt{font-size:10.5px;color:var(--ink-3);margin-top:2px}
+.row .pr{margin-left:auto;font-family:var(--serif);font-size:16px;font-weight:700;white-space:nowrap}
+.row.ex .pr{color:var(--teal-d)}
+.badge{display:inline-block;margin-top:5px;padding:2px 9px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:.03em;background:rgba(0,137,123,.13);color:var(--teal-d)}
+.bar{height:6px;border-radius:99px;background:rgba(0,0,0,.06);margin-top:7px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:#B39DDB;transform-origin:left;animation:grow .8s both cubic-bezier(.2,.9,.3,1)}
+.row.ex .bar i{background:linear-gradient(90deg,#4DB6AC,#00897B)}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.note{font-size:11px;line-height:1.55;color:#5B3B7A;background:rgba(243,229,245,.75);border:1px solid rgba(123,31,162,.15);border-radius:12px;padding:10px 12px;margin:12px 0 4px}
+.vs{padding:12px 14px;margin-bottom:8px;font-size:12.5px;line-height:1.6;color:var(--ink-2)}
+.vs b{color:var(--ink)}
+.vs .d{display:inline-block;margin-left:4px;font-weight:800;color:var(--teal-d)}
+
+/* ---------- Favoriler ---------- */
+.fav-top{padding:calc(14px + env(safe-area-inset-top)) 16px 6px}
+.fav-top h2{font-family:var(--serif);font-size:23px;letter-spacing:.04em;color:var(--teal-d)}
+.fav-top p{font-size:11px;color:var(--ink-3);margin-top:3px}
+.fav{padding:13px 14px;margin-bottom:9px}
+.fav .who{display:flex;align-items:center;gap:7px;font-size:10.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
+.fav .dot{width:9px;height:9px;border-radius:50%}
+.fav .tx{margin:8px 0 10px;font-family:var(--serif);font-size:14.5px;line-height:1.65}
+.fav .acts{padding:0}
+.empty{text-align:center;color:var(--ink-3);font-size:13px;line-height:1.7;padding:46px 30px}
+.empty svg{width:34px;height:34px;stroke:var(--ink-3);fill:none;stroke-width:1.6;margin-bottom:10px;opacity:.7}
+
+#toast{position:absolute;left:50%;bottom:calc(var(--nav-h) + 18px + env(safe-area-inset-bottom));transform:translate(-50%,16px);z-index:60;
+  background:rgba(29,43,42,.92);color:#fff;padding:10px 18px;border-radius:999px;font-size:12.5px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;white-space:nowrap}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0ms!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <div class="blob b1"></div><div class="blob b2"></div>
+
+  <div id="splash" role="button" tabindex="0" aria-label="Devam et">
+    <div class="logo-wrap"><img src="icons/icon-192.png" alt="OKS PUSULAM logosu" width="104" height="104"></div>
+    <h1 class="s-title">OKS PUSULAM</h1>
+    <p class="s-sub">Exeltis · Kadın Sağlığı-1</p>
+    <blockquote class="s-quote" id="quote"></blockquote>
+    <span class="s-skip">devam etmek için dokun</span>
+  </div>
+
+  <main id="view" aria-live="polite"></main>
+
+  <nav id="nav" aria-label="Ana gezinme">
+    <button data-go="" aria-label="Pusula">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Pusula</button>
+    <button data-go="fiyat" aria-label="Ekonomik Kalkan">
+      <svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.6-3 8.2-7 10-4-1.8-7-5.4-7-10V6z"/><path d="M10 9v6m0-3h3.2a1.8 1.8 0 000-3.6H10"/></svg>Kalkan</button>
+    <button data-go="favori" aria-label="Favoriler">
+      <svg viewBox="0 0 24 24"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.6 9.7l5.8-.8z"/></svg>Favoriler</button>
+  </nav>
+  <div id="toast" role="status"></div>
+</div>
+
+<!-- ============================ İÇERİK (JSON) ============================
+     Metin, fiyat ve ürün bilgisi burada. Kod değiştirmeden düzenlenebilir.
+     Kurallar: CONTENT.md  |  Doğrulama: npm test
+======================================================================== -->
+<script type="application/json" id="oks-data">
+{
+  "surum": "2.0.0",
+  "sozler": [
+    "Slaytlar veriyi sunar, iknan reçeteyi yazdırır!",
+    "Hekimin “Hayır”ı, iknanın başladığı nüans vaktidir!",
+    "Başarı, hazırlık ve fırsatın kesiştiği yerdedir!"
+  ],
+  "kategoriler": [
+    {"id":"giris","ad":"Giriş","alt":"Görüşmeyi aç"},
+    {"id":"sorgula","ad":"Sorgula","alt":"İhtiyacı keşfet"},
+    {"id":"itirazSavar","ad":"İtiraz Savar","alt":"Nüansı yönet"},
+    {"id":"receteIste","ad":"Reçete İste","alt":"Görüşmeyi kapat"}
+  ],
+  "urunler": [
+    {
+      "id":"zlynda","ad":"ZLYNDA","aci":72,"rejim":"24+4","etiket":"24+4",
+      "mol":"4 mg Non-mikronize Drospirenon",
+      "odak":"24s Özgürlük & Taburcu Reçetesi",
+      "renk":"#7B1FA2","koyu":"#6A1B9A","grad":["#BA68C8","#7B1FA2"],"on":"#FFFFFF",
+      "taktik":{
+        "giris":[
+          "Hocam, östrojen kısıtı olan post-partum hastalarınızda taburcu reçetesi olarak 24 saatlik güveni konuşalım mı?",
+          "Koruma gücünü sadece mukusa bırakmayan, ovülasyonu KOK gücünde baskılayan tek POP mekanizmamız.",
+          "Yoğun tempoda yaşayan kadının “hap unuttum” stresini bitiren farmakokinetik direnç.",
+          "Hocam, emzirme döneminde östrojensiz ama ovülasyonu baskılayan bir seçeneği reçete çantanıza eklemek ister misiniz?",
+          "Östrojen kullanamayan hastaya “başka seçenek yok” demek yerine, 24 saatlik güvenle net bir yol çizelim mi?",
+          "Taburculuk anında hastanın aklında tek soru kalır: “Ne kullanacağım?” Zlynda bu soruya net ve tek cümlelik bir cevap."
+        ],
+        "sorgula":[
+          "İlk 3 aydaki adaptasyon sürecinde (lekelenme vb.) hastanın yöntemi terk etmesi poliklinik yükünüzü nasıl etkiliyor?",
+          "Hastanızın adaptasyon sürecinde size olan güvenini 84 tabletlik ekonomi ile nasıl pekiştirebiliriz?",
+          "Östrojen içeren yöntemleri kullanamayan hastalarınıza şu an hangi alternatifi öneriyorsunuz, hasta bundan ne kadar memnun kalıyor?",
+          "Doğum sonrası kontrol vizitinde hastanızın en sık sorduğu kontrasepsiyon sorusu nedir?",
+          "Hastalarınız yöntemi bırakırken en sık hangi gerekçeyi söylüyor: unutma mı, lekelenme mi?",
+          "Döngü Stabilizasyonu beklentisi olan hastanıza ilk görüşmede hangi süreyi anlatıyorsunuz?"
+        ],
+        "itirazSavar":[
+          "Hocam, 84 tabletlik ekonomi tam da bu ilk 3 aylık geçişi sabırla yönetmek için tasarlandı.",
+          "Non-mikronize yapı sayesinde plazmada stabil seyir ve tam ovülasyon baskılaması sunuyoruz.",
+          "“Lekelenme olur mu?” sorusu çok yerinde hocam; Lekelenme Yönetimi ilk görüşmedeki beklenti konuşmasıyla başlar, 84 tablet hastaya bu süreyi tamamlama imkânı verir.",
+          "“Sadece progestin yeterli olur mu?” sorusuna cevabımız net: ovülasyon baskılamasını hedefleyen 4 mg drospirenon.",
+          "“Hastam hap saatine uyamıyor” diyorsanız tam doğru adres hocam; 24 saatlik güven günlük hayata esneklik tanır.",
+          "Fiyat gündeme gelirse: 84 tabletlik kutu, üç adet 28’likle kıyaslandığında hastaya yaklaşık 253 TL avantaj sağlıyor."
+        ],
+        "receteIste":[
+          "84 tabletin sunduğu ~253 TL’lik Uyum Ekonomisi ile hastanızın sadakatini bugün ilk reçeteyle mühürleyelim mi?",
+          "Bu hafta taburcu edeceğiniz ilk östrojen kısıtlı hastanızda Zlynda 84 ile başlayalım mı?",
+          "Hocam, bugünkü ilk uygun hastanız için Zlynda 84’ü yazarak 3 aylık adaptasyonu tek kutuyla güvenceye alalım mı?",
+          "Emziren annelerden başlayalım: bu ay ilk 3 uygun hastanıza Zlynda önermeyi deneyelim mi?",
+          "İlk reçeteyi bugün yazalım, 3 ay sonra adaptasyon sürecini birlikte değerlendirelim mi hocam?"
+        ]
+      }
+    },
+    {
+      "id":"dienille","ad":"DIENILLE","aci":144,"rejim":"21","etiket":"21",
+      "mol":"2 mg Dienogest + 30 mcg Etinil Estradiol",
+      "odak":"Monofazik Kararlılık & Cilt Netliği",
+      "renk":"#AD1457","koyu":"#AD1457","grad":["#EC407A","#AD1457"],"on":"#FFFFFF",
+      "taktik":{
+        "giris":[
+          "Değişken dozlu rejimlerin hormonal dalgalanması yerine, monofazik kararlılıkla sarsılmaz bir döngü sunmaya ne dersiniz?",
+          "Her tabletinde aynı doz: monofazik yapı, hastanın “bugün hangi tablet?” karmaşasını ortadan kaldırır.",
+          "Cilt netliği ve düzenli döngü beklentisini tek tablette buluşturan 2 mg dienogest + 30 mcg EE kombinasyonunu konuşalım mı?",
+          "Hocam, 21 günlük sade rejimle başlangıç reçetelerinde hastaya anlatması kolay bir seçenek ister misiniz?",
+          "Döngü Stabilizasyonu bekleyen genç hastada “ne kullansam?” sorusuna net ve sade bir cevap."
+        ],
+        "sorgula":[
+          "Cilt şikayeti eşlik eden kontrasepsiyon taleplerinde hangi progestin profilini önceliklendiriyorsunuz?",
+          "Değişken doz içeren rejimlerde hastalarınızın en sık yaşadığı zorluk sizce ne oluyor?",
+          "Hastanız döngüsünden en çok neyi bekliyor: düzen mi, cilt mi, yoksa ikisi birden mi?",
+          "Lekelenme nedeniyle yöntem değiştiren hastalarınız oluyor mu?",
+          "Yeni başlayan hastalarınız için “anlaşılması kolay rejim” sizin için ne kadar önemli?"
+        ],
+        "itirazSavar":[
+          "EE’nin endometrium üzerindeki yüksek afinitesi, döngü netliği bekleyen hasta için altın standarttır.",
+          "Monofazik yapı sayesinde her tablet aynı dozu taşır; hormon seviyesi gün gün değişmez, hastanın beklentisi de değişmez.",
+          "Dienogest, cilt netliği bekleyen hastada tercih sebebi olan bir progestin.",
+          "“Neden 21 günlük?” sorusuna: hastanın zaten bildiği, öğrenmesi kolay klasik bir rejim.",
+          "Lekelenme Yönetimi için hastayı baştan bilgilendirmek her kombine yöntemde esastır; monofazik yapı bu konuşmayı sadeleştirir."
+        ],
+        "receteIste":[
+          "Cilt netliği ve düzenli döngü bekleyen ilk 5 hastanızda Dienille monofazik gücünü reçetenizin merkezine alalım mı?",
+          "Bu hafta ilk kontrasepsiyon başlayacak hastanızda Dienille ile sade bir başlangıç yapalım mı hocam?",
+          "Değişken doz rejimden geçiş düşündüğünüz bir hastanızda Dienille’yi ilk seçenek olarak deneyelim mi?",
+          "Önümüzdeki 2 hafta içinde cilt şikayeti eşlik eden 3 hastada Dienille’yi birlikte değerlendirelim mi?",
+          "Bir reçeteyle başlayalım hocam; hastanın döngü ve cilt geri bildirimini bir sonraki vizitte birlikte konuşuruz."
+        ]
+      }
+    },
+    {
+      "id":"drospera","ad":"DROSPERA","aci":216,"rejim":"24+4","etiket":"24+4",
+      "mol":"3 mg Drospirenon + 20 mcg Etinil Estradiol",
+      "odak":"Düşük Doz EE & 84’lük Ekonomi",
+      "renk":"#F06292","koyu":"#C2477A","grad":["#FBC8DA","#F06292"],"on":"#6B1A3C",
+      "taktik":{
+        "giris":[
+          "Hocam, 20 mcg düşük etinil estradiol ile drospirenonu birleştiren 24+4 rejimi reçete seçenekleriniz arasında nerede konumlandırıyorsunuz?",
+          "Şişkinlik ve su tutulumu bildiren hastalarınızda drospirenonun anti-mineralokortikoid yapısını konuşalım mı?",
+          "Düşük doz arayan hastaya 24+4 rejimle hem düşük EE hem de sade kullanım sunabiliyoruz.",
+          "Hocam, 84 tabletlik kutuda hastaya üç aylık sakin bir başlangıç, size de daha az poliklinik trafiği sunuyoruz.",
+          "Genç ve ilk kez kontrasepsiyon başlayan hastalarda düşük doz tercihinize uygun bir seçenek."
+        ],
+        "sorgula":[
+          "Hastalarınız hormonal yönteme başlarken en çok neyden çekiniyor: kilo, şişkinlik, cilt?",
+          "Düşük EE dozu sizin için ne zaman belirleyici kriter oluyor?",
+          "Şişkinlik ve ödem bildirimi nedeniyle yöntem değiştiren hastanız oldu mu?",
+          "24+4 rejim hastalarınızın günlük pratiğinde fark yaratıyor mu?",
+          "3 aylık kutuyla reçete yazmak vizit planınıza nasıl yansıyor?"
+        ],
+        "itirazSavar":[
+          "“20 mcg yeterli mi?” sorusuna: düşük doz EE ile drospirenon kombinasyonu kontraseptif etkinlik hedefiyle geliştirilmiş, hastanın konforunu önceliklendiriyor.",
+          "“Şişkinlik yapar mı?” kaygısında drospirenonun anti-mineralokortikoid özelliği konuşulacak bir avantaj.",
+          "24+4 rejim, Lekelenme Yönetimi açısından da hastaya anlatması kolay bir yapı sunuyor.",
+          "Fiyat gündeme gelirse: 84’lük kutu, üç adet 28’likle kıyaslandığında yaklaşık 260 TL avantaj sağlıyor.",
+          "“Hastam değiştirmek istemiyor” derse: yeni başlangıç mantığıyla düşük doz ve 84’lük ekonomiyle bir geçiş denemesi önerelim."
+        ],
+        "receteIste":[
+          "Şişkinlik şikayeti eşlik eden ilk uygun hastanızda Drospera 84 ile başlayalım mı hocam?",
+          "Bu hafta düşük doz tercih ettiğiniz ilk hastanız için ~260 TL avantajlı 84’lük Drospera’yı reçeteleyelim mi?",
+          "İlk kez kontrasepsiyon başlayan 3 hastanızda Drospera’yı birlikte deneyelim mi?",
+          "Yöntem değiştirmeyi düşündüğünüz bir hasta için Drospera’yı ilk seçenek olarak masaya koyalım mı?",
+          "Bir kutuyla başlayalım, sonraki vizitte hastanın konfor geri bildirimini birlikte değerlendirelim."
+        ]
+      }
+    },
+    {
+      "id":"drosetil","ad":"DROSETIL","aci":288,"rejim":"21","etiket":"21",
+      "mol":"3 mg Drospirenon + 30 mcg Etinil Estradiol",
+      "odak":"Klasik 30 mcg EE & 63’lük Ekonomi",
+      "renk":"#C62828","koyu":"#B71C1C","grad":["#EF6C6C","#C62828"],"on":"#FFFFFF",
+      "taktik":{
+        "giris":[
+          "Hocam, klasik 30 mcg EE dozunu drospirenon ile bir araya getiren 21 günlük sade rejimi konuşalım mı?",
+          "30 mcg EE ile çalışmaya alışkın olduğunuz hastalarda progestin tarafında drospirenon seçeneği sunuyoruz.",
+          "Hastanın zaten tanıdığı 21 günlük rejimi bozmadan, drospirenonlu bir seçenek sunmaya ne dersiniz?",
+          "Hocam, 63 tabletlik kutu ile üç aylık reçete planını tek seferde yapabilirsiniz.",
+          "Anti-androjenik ve anti-mineralokortikoid yapısıyla bilinen drospirenonu, 30 mcg EE tercih ettiğiniz hastalara önerelim mi?"
+        ],
+        "sorgula":[
+          "30 mcg EE tercih ettiğiniz hasta profili sizde nasıl şekilleniyor?",
+          "Mevcut kombine kullanan hastalarınızda şikayet nedeniyle progestin değiştirdiğiniz oluyor mu?",
+          "Hastalarınız için 21 günlük rejim pratik mi, yoksa farklı bir rejim yapısı mı tercih ediyorsunuz?",
+          "3 aylık kutuyla reçete yazmak poliklinik akışınıza nasıl yansıyor?",
+          "Progestin değişikliğinde sizi en çok düşündüren nokta ne oluyor?"
+        ],
+        "itirazSavar":[
+          "“Zaten 30 mcg kullanıyoruz” diyorsanız tam o yüzden: aynı EE dozu, drospirenonlu progestin; hasta için rejim alışkanlığı değişmiyor.",
+          "“21 günlük mü?” sorusuna: hastanın zaten bildiği, öğrenmesi kolay rejim.",
+          "“Neden değiştirelim?” sorusuna: Lekelenme Yönetimi ve hasta konforu açısından farklı bir progestin profili sunduğumuz için.",
+          "Fiyat konuşulursa: 63’lük kutu, üç adet 21’likle kıyaslandığında yaklaşık 260 TL avantaj sağlıyor.",
+          "Şikayetleri hasta bazında değerlendirmek her zaman sizin elinizde hocam; biz sadece alternatifi masaya koyuyoruz."
+        ],
+        "receteIste":[
+          "Bu hafta 30 mcg EE ile başlayacağınız ilk hastaya Drosetil 63 ile üç aylık plan yapalım mı hocam?",
+          "Mevcut 21’lik kullanan bir hastanızı bir sonraki reçetede Drosetil 63 ile ~260 TL avantajlı hale getirelim mi?",
+          "İlk 3 uygun hastanızda Drosetil’i deneyip geri bildirimini birlikte konuşalım mı?",
+          "Hocam, bir kutuyla başlayalım; hasta tepkisini gördükten sonra devam kararını siz verin.",
+          "Üç aylık reçete rahatlığını bugünkü ilk hastanızla deneyelim mi?"
+        ]
+      }
+    },
+    {
+      "id":"neopenotran","ad":"NEO-PENOTRAN","aci":360,"rejim":"Vajinal","etiket":"VAJİNAL",
+      "mol":"750 mg Metronidazol + 200 mg Mikonazol + 100 mg Lidokain",
+      "odak":"Kombine Etki & Konfor",
+      "renk":"#00796B","koyu":"#00695C","grad":["#4DB6AC","#00796B"],"on":"#FFFFFF",
+      "taktik":{
+        "giris":[
+          "Hocam, mikst vajinal enfeksiyonda tek preparatla hem bakteriyel/protozoal hem fungal kısmı ele almak kliniğinize pratiklik kazandırır mı?",
+          "Metronidazol, mikonazol ve lidokain üçlüsü: etkeni de hastanın yakınmasını da aynı anda hedefleyen bir yaklaşım.",
+          "Hastanın ilk günden rahatlamasını önemsiyorsanız lidokain bileşeni konuşmaya değer.",
+          "Mikst enfeksiyon şüphesinde iki ayrı reçete yerine tek preparat yazmak hasta uyumunu nasıl etkiler?",
+          "Tekrarlayan vajinal yakınmalarla gelen hastada kombine yaklaşımı birlikte değerlendirelim mi?"
+        ],
+        "sorgula":[
+          "Vajinal akıntı ve kaşıntı şikayetiyle gelen hastada ilk tercihiniz tek etkenli mi, kombine mi?",
+          "Mikst enfeksiyon düşündüğünüz hastada iki ayrı ilaç yazmak hastanın uyumunu nasıl etkiliyor?",
+          "Tedaviye başlayan hastanız en çok hangi şikayetin hızlı geçmesini bekliyor?",
+          "Tedavi sürecinde hastaların rahatsızlık nedeniyle yarıda bıraktığı oluyor mu?",
+          "Kontrol vizitine dönen hastalarda yakınmanın sürmesinin sebebi sizce nedir?"
+        ],
+        "itirazSavar":[
+          "“Tek etkenli yeterli” derseniz: mikst tabloda kombine etkili preparat ikinci bir reçete ihtiyacını azaltabilir.",
+          "“Lidokain gerekli mi?” sorusuna: hastanın konforu uyumunu destekler; bu bileşen yakınmayı rahatlatmak için formülde.",
+          "“Hastanın alışkanlığı farklı” derseniz: bir kez birlikte denemekle hastanın geri bildirimini görmüş oluruz.",
+          "Tedavi başarısında kritik nokta hastanın tedaviyi tamamlaması; tek preparat bunu sadeleştirir.",
+          "Gebelik ve emzirme dönemindeki kullanım kararı elbette sizin klinik değerlendirmeniz; ürün bilgisini KÜB ışığında paylaşırım."
+        ],
+        "receteIste":[
+          "Bu hafta mikst vajinal enfeksiyon şüphesiyle gelen ilk hastanızda Neo-Penotran’ı birlikte değerlendirelim mi?",
+          "Hocam, tek reçeteyle tek preparat: bugünkü ilk uygun hastanızda deneyelim mi?",
+          "Tekrarlayan başvurusu olan bir hastanızda kombine yaklaşım için Neo-Penotran’ı ilk seçenek yapalım mı?",
+          "İlk 3 uygun hastanızda deneyip sonuçları bir sonraki vizitte birlikte konuşalım mı?",
+          "Hastaya rahat bir başlangıç için lidokainli bu seçeneği bugün reçetenize ekleyelim mi?"
+        ]
+      }
+    }
+  ],
+  "fiyat": {
+    "exeltis": [
+      {"ad":"Drospera 84","fiyat":1283.61,"gun":84,"baz":"Drospera 28","kat":3,"etiket":"Avantaj"},
+      {"ad":"Zlynda 84","fiyat":1343.61,"gun":84,"baz":"Zlynda 28","kat":3,"etiket":"Kazanç"},
+      {"ad":"Drosetil 63","fiyat":1283.61,"gun":63,"baz":"Drosetil 21","kat":3,"etiket":"Avantaj"},
+      {"ad":"Dienille 21","fiyat":621.60,"gun":21},
+      {"ad":"Drospera 28","fiyat":514.43,"gun":28},
+      {"ad":"Drosetil 21","fiyat":514.43,"gun":21},
+      {"ad":"Zlynda 28","fiyat":532.14,"gun":28}
+    ],
+    "rakip": [
+      {"ad":"Qlarista","fiyat":564.90},
+      {"ad":"Yasmin Plus","fiyat":715.06},
+      {"ad":"Yasmin 21","fiyat":555.62,"gun":21},
+      {"ad":"Yasmin 63","fiyat":1401.00,"gun":63},
+      {"ad":"Jerassi 21","fiyat":555.62,"gun":21},
+      {"ad":"Jerassi 63","fiyat":1401.00,"gun":63},
+      {"ad":"Yazz 28","fiyat":600.64,"gun":28},
+      {"ad":"Yazz 84","fiyat":1410.00,"gun":84},
+      {"ad":"Microgynon","fiyat":504.13},
+      {"ad":"Diane","fiyat":152.62}
+    ]
+  }
+}
+</script>
+
+<script>
+(() => {
+'use strict';
+/* ---------- yardımcılar ---------- */
+const DATA = JSON.parse(document.getElementById('oks-data').textContent);
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rand = a => a[Math.floor(Math.random() * a.length)];
+const pickNew = (a, cur) => { if (a.length < 2) return a[0]; let x; do { x = rand(a); } while (x === cur); return x; };
+const money = n => n.toLocaleString('tr-TR', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+const ICON = {
+  back: '<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',
+  chev: '<svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>',
+  target: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8"/></svg>',
+  dice: '<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9" cy="9" r=".9"/><circle cx="15" cy="15" r=".9"/><circle cx="15" cy="9" r=".9"/><circle cx="9" cy="15" r=".9"/></svg>',
+  refresh: '<svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 00-14-4.5L4 9m0-5v5h5"/><path d="M4 13a8 8 0 0014 4.5L20 15m0 5v-5h-5"/></svg>',
+  copy: '<svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 017.5 4H15"/></svg>',
+  star: '<svg viewBox="0 0 24 24"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.6 9.7l5.8-.8z"/></svg>',
+  trash: '<svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V4.5h4V7M7 7l.8 12h8.4L17 7"/></svg>'
+};
+const PROD = Object.fromEntries(DATA.urunler.map(u => [u.id, u]));
+const KAT = Object.fromEntries(DATA.kategoriler.map(k => [k.id, k]));
+
+/* ---------- fiyat hesapları (tek kaynaktan) ---------- */
+const FIYAT = (() => {
+  const single = Object.fromEntries(DATA.fiyat.exeltis.map(x => [x.ad, x.fiyat]));
+  const ex = DATA.fiyat.exeltis.map(x => ({...x, grup: 'ex',
+    kazanc: x.baz ? Math.round(single[x.baz] * x.kat - x.fiyat) : null}));
+  const rk = DATA.fiyat.rakip.map(x => ({...x, grup: 'rk'}));
+  const eq = x => x.gun ? x.fiyat / x.gun * 28 : null;
+  return {ex, rk, eq};
+})();
+
+/* ---------- toast & kopyalama ---------- */
+let toastT;
+function toast(msg) {
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 1600);
+}
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); toast('Kopyalandı'); return; } catch (e) {}
+  const ta = document.createElement('textarea'); ta.value = text; ta.style.cssText = 'position:fixed;opacity:0';
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); toast('Kopyalandı'); } catch (e) { toast('Kopyalanamadı'); }
+  ta.remove();
+}
+
+/* ---------- favoriler ---------- */
+const favKey = (p, c, t) => p + '|' + c + '|' + t;
+const getFavs = () => store.get('oks.favs', []);
+const isFav = (p, c, t) => getFavs().some(f => favKey(f.p, f.c, f.t) === favKey(p, c, t));
+function toggleFav(p, c, t) {
+  let f = getFavs();
+  if (isFav(p, c, t)) { f = f.filter(x => favKey(x.p, x.c, x.t) !== favKey(p, c, t)); toast('Favoriden çıkarıldı'); }
+  else { f.unshift({p, c, t}); toast('Favorilere eklendi'); }
+  store.set('oks.favs', f);
+}
+
+/* ---------- splash ---------- */
+function initSplash() {
+  const sp = $('#splash');
+  const last = store.get('oks.lastQuote', -1);
+  let i; do { i = Math.floor(Math.random() * DATA.sozler.length); } while (DATA.sozler.length > 1 && i === last);
+  store.set('oks.lastQuote', i);
+  $('#quote').textContent = '“' + DATA.sozler[i].replace(/^“|”$/g, '') + '”';
+  let done = false;
+  const close = () => { if (done) return; done = true; sp.classList.add('out'); setTimeout(() => sp.remove(), 700); };
+  sp.addEventListener('click', close);
+  sp.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') close(); });
+  if (sessionStorage.getItem('oks.seen')) { sp.remove(); done = true; }
+  else { sessionStorage.setItem('oks.seen', '1'); setTimeout(close, 3000); }
+}
+
+/* ---------- ekranlar ---------- */
+function petalPath() { return 'M50 2C86 30 97 80 50 118C3 80 14 30 50 2Z'; }
+
+function viewHome() {
+  const defs = DATA.urunler.map(u =>
+    `<linearGradient id="g-${u.id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${u.grad[0]}"/><stop offset="1" stop-color="${u.grad[1]}"/></linearGradient>`).join('');
+  const petals = DATA.urunler.map((u, i) => `
+    <div class="petal" style="--a:${u.aci}deg;--i:${i};--on:${u.on}">
+      <button class="petal-body" data-go="urun/${u.id}" aria-label="${esc(u.ad)} taktikleri">
+        <svg viewBox="0 0 100 120" preserveAspectRatio="none" aria-hidden="true">
+          <path d="${petalPath()}" fill="url(#g-${u.id})"/>
+          <path d="M50 2C86 30 97 80 50 118" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1.6"/>
+        </svg>
+        <span class="petal-label"><b>${esc(u.ad)}</b><i>${esc(u.etiket)}</i></span>
+      </button>
+    </div>`).join('');
+  return `
+  <section class="screen home">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${defs}</defs></svg>
+    <h1>OKS PUSULAM</h1><p class="tag">Ürün seç · taktiği al</p>
+    <div class="lotus">
+      <svg class="guide" viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="21" fill="none" stroke="rgba(0,105,92,.10)" stroke-width=".3" stroke-dasharray="1.2 1.8"/>
+        <circle cx="50" cy="50" r="40" fill="none" stroke="rgba(106,27,154,.08)" stroke-width=".3" stroke-dasharray="1 2.4"/>
+      </svg>
+      ${petals}
+      <button class="core" data-go="fiyat" aria-label="Ekonomik Kalkan">
+        <span class="needle"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3l6 17h-12z" fill="#fff"/><path d="M20 37l-6-17h12z" fill="rgba(255,255,255,.45)"/><circle cx="20" cy="20" r="2.4" fill="#00695C"/></svg></span>
+        <span class="t">EKONOMİK<br>KALKAN</span>
+      </button>
+    </div>
+    <p class="hint">Dokunduğun ürünün taktik havuzu açılır</p>
+    <p class="foot">Dahili saha rehberidir. Resmî promosyon materyali yerine geçmez; ürün bilgisi için güncel KÜB esastır.</p>
+  </section>`;
+}
+
+/* Ürün ekranı durumu */
+let sel = {};          // {kat: cümle}
+function catCard(u, k) {
+  const t = sel[k.id], open = t ? 1 : 0;
+  const idx = DATA.kategoriler.indexOf(k) + 1;
+  return `
+  <article class="cat" data-open="${open}" data-cat="${k.id}">
+    <button class="cat-head" data-toggle="${k.id}" aria-expanded="${!!open}">
+      <span class="step">${idx}</span>
+      <span><span class="cat-name">${esc(k.ad)}</span><span class="cat-sub">${esc(k.alt)}</span></span>${ICON.chev}
+    </button>
+    <div class="cat-body"><div class="cat-in">
+      <p class="line">${t ? esc(t) : ''}</p>
+      <div class="acts">
+        <button data-act="shuffle" data-cat="${k.id}">${ICON.refresh}Yenile</button>
+        <button class="primary" data-act="copy" data-cat="${k.id}">${ICON.copy}Kopyala</button>
+        <button class="fav" data-act="fav" data-cat="${k.id}" aria-label="Favori" aria-pressed="${t ? isFav(u.id, k.id, t) : false}">${ICON.star}</button>
+      </div>
+    </div></div>
+  </article>`;
+}
+function viewProduct(id) {
+  const u = PROD[id]; if (!u) return viewHome();
+  sel = {};
+  return `
+  <section class="screen slide" data-pid="${u.id}" style="--c:${u.renk};--cd:${u.koyu};--on:${u.on}">
+    <header class="top" style="background:linear-gradient(135deg,${u.grad[1]},${u.renk});color:${u.on}">
+      <button class="back" data-back aria-label="Geri">${ICON.back}</button>
+      <div><h2>${esc(u.ad)}</h2><p>${esc(u.mol)}</p></div>
+      <span class="chip">${esc(u.rejim)}</span>
+    </header>
+    <div class="focus">${ICON.target}<span>Odak: ${esc(u.odak)}</span></div>
+    <button class="flow-btn" data-flow>${ICON.dice}Görüşme akışı oluştur</button>
+    <div class="pad" id="cats">${DATA.kategoriler.map(k => catCard(u, k)).join('')}
+      <div class="sec-title">Hızlı özet</div>
+      <div class="card spec"><b>İçerik:</b> ${esc(u.mol)}<br><b>Rejim:</b> ${esc(u.rejim)}<br><b>Odak:</b> ${esc(u.odak)}</div>
+    </div>
+  </section>`;
+}
+
+function viewShield(tab) {
+  tab = tab || 'liste';
+  const seg = `<div class="seg" role="tablist">
+    <button role="tab" data-tab="liste" aria-selected="${tab === 'liste'}">Tam Liste</button>
+    <button role="tab" data-tab="esdeger" aria-selected="${tab === 'esdeger'}">28 Günlük Eşdeğer</button></div>`;
+  let body = '';
+  if (tab === 'liste') {
+    const meta = x => x.gun ? `${x.gun} günlük kutu` : 'kutu boyutu belirtilmemiş';
+    const exRows = FIYAT.ex.map(x => `
+      <div class="row ex"><div><div class="nm">${esc(x.ad)}</div><div class="mt">${meta(x)}</div>
+        ${x.kazanc != null ? `<span class="badge">${money(x.kazanc).replace(',00', '')} TL ${esc(x.etiket)}</span>` : ''}</div>
+        <div class="pr">${money(x.fiyat)} ₺</div></div>`).join('');
+    const rkRows = FIYAT.rk.map(x => `
+      <div class="row"><div><div class="nm">${esc(x.ad)}</div><div class="mt">${meta(x)}</div></div>
+        <div class="pr">${money(x.fiyat)} ₺</div></div>`).join('');
+    body = `<div class="sec-title">Exeltis portföyü</div>${exRows}
+      <div class="sec-title">Rakipler</div>${rkRows}
+      <p class="note">Rakip isimleri yalnızca bu ekranda yer alır. Görüşmede taktik cümlelerinde rakip adı kullanılmaz; yalnızca içerik/molekül konuşulur.</p>`;
+  } else {
+    const all = [...FIYAT.ex, ...FIYAT.rk];
+    const cmp = all.filter(x => x.gun).map(x => ({...x, eq: FIYAT.eq(x)})).sort((a, b) => a.eq - b.eq);
+    const max = Math.max(...cmp.map(x => x.eq));
+    const rows = cmp.map(x => `
+      <div class="row ${x.grup}" style="display:block"><div style="display:flex;align-items:center;gap:10px">
+        <div><div class="nm">${esc(x.ad)}</div><div class="mt">${money(x.fiyat)} ₺ · ${x.gun} gün</div></div>
+        <div class="pr">${money(x.eq)} ₺</div></div>
+        <div class="bar"><i style="width:${(x.eq / max * 100).toFixed(1)}%"></i></div></div>`).join('');
+    const skipped = all.filter(x => !x.gun).map(x => esc(x.ad)).join(', ');
+    // Aynı boyut kıyasları (63’lük, 84’lük)
+    const pairs = [];
+    [63, 84].forEach(g => {
+      const e = FIYAT.ex.filter(x => x.gun === g && x.kazanc != null), r = FIYAT.rk.filter(x => x.gun === g);
+      if (e.length && r.length) pairs.push({g, e, r});
+    });
+    const vs = pairs.map(p => `<div class="card vs"><b>${p.g}’lük kutu</b><br>` +
+      p.e.map(e => p.r.map(r => `${esc(e.ad)} <b>${money(e.fiyat)} ₺</b> · ${esc(r.ad)} <b>${money(r.fiyat)} ₺</b> <span class="d">${money(r.fiyat - e.fiyat)} ₺ fark</span>`).join('<br>')).join('<br>') + '</div>').join('');
+    body = `<div class="sec-title">Aynı boyutlu kutu kıyası</div>${vs}
+      <div class="sec-title">28 günlük eşdeğer maliyet</div>${rows}
+      <p class="note"><b>Hesap:</b> kutu fiyatı ÷ kutudaki gün × 28. Plasebo günleri dahildir; farklı içerikli ürünlerin fiyat kıyası ürün eşdeğerliği anlamına gelmez, gösterge amaçlıdır.<br>
+      <b>Kıyas dışı (kutu boyutu listede yok):</b> ${skipped}.</p>`;
+  }
+  return `
+  <section class="screen slide" id="shield">
+    <header class="shield-top"><h2>Ekonomik Kalkan</h2><p>Tam fiyat listesi · rakipler dahil</p></header>
+    ${seg}<div class="pad" id="shield-body">${body}</div>
+  </section>`;
+}
+
+function viewFav() {
+  const favs = getFavs();
+  const items = favs.map((f, i) => {
+    const u = PROD[f.p]; if (!u) return '';
+    return `<div class="card fav" style="--c:${u.renk};--cd:${u.koyu};--on:${u.on}">
+      <div class="who" style="color:${u.koyu}"><span class="dot" style="background:${u.renk}"></span>${esc(u.ad)} · ${esc((KAT[f.c] || {}).ad || '')}</div>
+      <p class="tx">${esc(f.t)}</p>
+      <div class="acts"><button class="primary" data-fcopy="${i}">${ICON.copy}Kopyala</button>
+        <button class="fav" data-fdel="${i}" aria-label="Sil">${ICON.trash}</button></div></div>`;
+  }).join('');
+  return `
+  <section class="screen">
+    <header class="fav-top"><h2>Favoriler</h2><p>Sahada işine yarayan cümleler</p></header>
+    <div class="pad">${items || `<div class="empty">${ICON.star}<br>Henüz favori yok.<br>Bir taktik cümlesindeki yıldıza dokun, burada hızlıca bul.</div>`}</div>
+  </section>`;
+}
+
+/* ---------- yönlendirme ---------- */
+const view = $('#view');
+function route() {
+  const h = location.hash.replace(/^#\/?/, '');
+  const [p, arg] = h.split('/');
+  let html, nav = '';
+  if (p === 'urun') { html = viewProduct(arg); nav = ''; }
+  else if (p === 'fiyat') { html = viewShield(arg); nav = 'fiyat'; }
+  else if (p === 'favori') { html = viewFav(); nav = 'favori'; }
+  else { html = viewHome(); nav = ''; }
+  view.innerHTML = html; view.scrollTop = 0;
+  document.querySelectorAll('#nav button').forEach(b => {
+    if (b.dataset.go === nav) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+  });
+}
+const go = to => { location.hash = '#/' + to; };
+
+/* ---------- olaylar ---------- */
+function refreshCat(card, u) {
+  const k = card.dataset.cat, t = sel[k];
+  card.dataset.open = t ? 1 : 0;
+  card.querySelector('.cat-head').setAttribute('aria-expanded', !!t);
+  const line = card.querySelector('.line');
+  if (t) { line.textContent = t; line.classList.remove('swap'); void line.offsetWidth; line.classList.add('swap'); }
+  const fav = card.querySelector('[data-act="fav"]');
+  fav.setAttribute('aria-pressed', t ? isFav(u.id, k, t) : false);
+}
+
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-go],[data-back],[data-toggle],[data-act],[data-flow],[data-tab],[data-fcopy],[data-fdel]');
+  if (!el) return;
+  if ('go' in el.dataset) return go(el.dataset.go);
+  if ('back' in el.dataset) { if (navigated) history.back(); else go(''); return; }
+  if ('tab' in el.dataset) { go('fiyat/' + el.dataset.tab); return; }
+
+  const scr = el.closest('[data-pid]');
+  if (scr) {
+    const u = PROD[scr.dataset.pid];
+    if ('toggle' in el.dataset) {
+      const k = el.dataset.toggle, card = el.closest('.cat');
+      sel[k] = sel[k] ? null : rand(u.taktik[k]);
+      return refreshCat(card, u);
+    }
+    if ('flow' in el.dataset) {
+      DATA.kategoriler.forEach(k => { sel[k.id] = pickNew(u.taktik[k.id], sel[k.id]); });
+      scr.querySelectorAll('.cat').forEach(c => refreshCat(c, u));
+      toast('Yeni görüşme akışı hazır');
+      return;
+    }
+    if ('act' in el.dataset) {
+      const k = el.dataset.cat, card = el.closest('.cat');
+      if (el.dataset.act === 'shuffle') { sel[k] = pickNew(u.taktik[k], sel[k]); refreshCat(card, u); }
+      else if (el.dataset.act === 'copy') copyText(sel[k]);
+      else if (el.dataset.act === 'fav') { toggleFav(u.id, k, sel[k]); refreshCat(card, u); }
+      return;
+    }
+  }
+  if ('fcopy' in el.dataset) return copyText(getFavs()[+el.dataset.fcopy].t);
+  if ('fdel' in el.dataset) { const f = getFavs(); f.splice(+el.dataset.fdel, 1); store.set('oks.favs', f); route(); toast('Silindi'); }
+});
+
+let navigated = false;   // uygulama içinde en az bir geçiş yapıldı mı (geri tuşu güvenliği)
+window.addEventListener('hashchange', () => { navigated = true; route(); });
+initSplash();
+route();
+
+/* ---------- PWA ---------- */
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
+})();
+</script>
+</body>
+</html>
